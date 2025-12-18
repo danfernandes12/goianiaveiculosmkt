@@ -1,231 +1,239 @@
-import React, { useState } from 'react';
-import { ExternalLink, BookOpen, Layout, GraduationCap, Search, CheckCircle2, PlayCircle, Clock, Video, ListChecks } from 'lucide-react';
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Missão G30</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .line-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;  
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 pb-12">
 
-const App = () => {
-  const [searchTerm, setSearchTerm] = useState('');
-
-  // Mapeamento dos links com os títulos reais fornecidos
-  const links = [
-    { 
-      id: "2596", 
-      title: "Pegue os olhos emprestados!! Guga Gadelha - Gestão de Receita", 
-      category: "Gestão G30",
-      duration: "A alicerce do seu negócio",
-      description: "Entenda a base fundamental para a gestão de receita na sua loja."
-    },
-    { 
-      id: "2447", 
-      title: "Trilha Instagram: Sua Máquina de Vendas Online", 
-      category: "Estratégia",
-      duration: "Aulas Base",
-      description: "Como transformar o seu perfil do Instagram em um canal de vendas constante."
-    },
-    { 
-      id: "2500", 
-      title: "01 - ORGANIZANDO O INSTAGRAM", 
-      category: "Passo a Passo",
-      duration: "Execução",
-      description: "Ajustes técnicos e visuais para um perfil profissional e atraente."
-    },
-    { 
-      id: "2449", 
-      title: "02 - O FORMATO DOS CONTEÚDOS", 
-      category: "Passo a Passo",
-      duration: "Execução",
-      description: "Exploração dos diferentes formatos (Reels, Stories, Feed) para o nicho automotivo."
-    },
-    { 
-      id: "2450", 
-      title: "03 - CONTEÚDO DE VENDAS", 
-      category: "Passo a Passo",
-      duration: "Execução",
-      description: "Como criar conteúdo direto de venda sem ser invasivo e gerando desejo."
-    },
-    { 
-      id: "2451", 
-      title: "04 - CONTEÚDO DE ALTO VALOR", 
-      category: "Passo a Passo",
-      duration: "Execução",
-      description: "Educando o seu cliente e gerando autoridade através de dicas e informações."
-    },
-    { 
-      id: "2452", 
-      title: "05 - CONTEÚDO DE PROVA SOCIAL", 
-      category: "Passo a Passo",
-      duration: "Execução",
-      description: "A importância de mostrar entregas e depoimentos para quebrar objeções."
-    },
-    { 
-      id: "2651", 
-      title: "02 - Tipos de Vídeo com Thairone Dantas", 
-      category: "Expert",
-      duration: "Especialista",
-      description: "Dicas de quem domina a gravação e tipos de vídeo que funcionam."
-    },
-    { 
-      id: "2474", 
-      title: "Edição de Vídeo com Thairone Dantas", 
-      category: "Expert",
-      duration: "Finalização",
-      description: "Módulo prático de edição para tornar seus vídeos mais dinâmicos."
-    },
-  ];
-
-  const filteredLinks = links.filter(link => 
-    link.id.includes(searchTerm) || 
-    link.category.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    link.title.toLowerCase().includes(searchTerm.toLowerCase())
-  );
-
-  const getBaseUrl = (classId) => `https://g30educacaoautomotiva.curseduca.pro/m/lessons/missao-g30-criacao-de-conteudo?classId=${classId}`;
-
-  return (
-    <div className="min-h-screen bg-slate-50 font-sans text-slate-900 pb-12">
-      {/* Header */}
-      <header className="bg-slate-900 text-white py-12 px-6 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-blue-600/20 rounded-full -mr-48 -mt-48 blur-3xl"></div>
-        <div className="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
-          <div className="flex items-center gap-5">
-            <div className="bg-gradient-to-br from-blue-500 to-indigo-600 p-4 rounded-2xl shadow-xl border border-blue-400/20">
-              <GraduationCap size={44} className="text-white" />
-            </div>
-            <div>
-              <h1 className="text-3xl font-extrabold tracking-tight">Missão G30</h1>
-              <p className="text-blue-400 font-semibold text-lg">Criação de Conteúdo Automotivo</p>
-            </div>
-          </div>
-          
-          <div className="relative group w-full md:w-auto">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-blue-400 transition-colors" size={20} />
-            <input 
-              type="text" 
-              placeholder="Encontrar aula específica..." 
-              className="bg-slate-800/80 border border-slate-700 rounded-2xl py-3.5 pl-12 pr-6 text-sm w-full md:w-80 focus:ring-2 focus:ring-blue-500 focus:bg-slate-800 transition-all outline-none text-white backdrop-blur-md"
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-            />
-          </div>
-        </div>
-      </header>
-
-      {/* Main Content */}
-      <main className="max-w-6xl mx-auto py-12 px-6">
-        <div className="mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
-          <div className="flex-1">
-            <h2 className="text-2xl font-bold text-slate-800 border-l-4 border-blue-600 pl-4">Roteiro de Aprendizado</h2>
-            <p className="text-slate-500 text-base mt-2">Aulas organizadas por sequência de execução estratégica.</p>
-          </div>
-          <div className="flex gap-4">
-            <div className="bg-white px-4 py-2 rounded-xl shadow-sm border border-slate-200 flex items-center gap-3">
-               <ListChecks className="text-blue-600" size={18} />
-               <span className="text-sm font-bold text-slate-700">{filteredLinks.length} Módulos</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredLinks.map((link, index) => (
-            <div 
-              key={link.id}
-              className="bg-white rounded-3xl border border-slate-200 shadow-sm hover:shadow-2xl transition-all duration-500 group flex flex-col h-full relative"
-            >
-              {/* Badge da Ordem */}
-              <div className="absolute -top-3 -left-3 w-10 h-10 bg-slate-900 text-white rounded-xl flex items-center justify-center font-bold shadow-lg border-2 border-white z-20 group-hover:bg-blue-600 transition-colors">
-                {index + 1}
-              </div>
-
-              <div className="p-7 flex-grow">
-                <div className="flex justify-between items-start mb-6">
-                  <span className={`text-[10px] font-bold px-3 py-1 rounded-lg uppercase tracking-widest shadow-sm ${
-                    link.category === 'Gestão G30' ? 'bg-indigo-100 text-indigo-700' : 
-                    link.category === 'Expert' ? 'bg-purple-100 text-purple-700' : 
-                    link.category === 'Estratégia' ? 'bg-blue-100 text-blue-700' :
-                    'bg-emerald-100 text-emerald-700'
-                  }`}>
-                    {link.category}
-                  </span>
-                  <div className="text-slate-100 group-hover:text-blue-500/20 transition-all duration-500 group-hover:scale-110">
-                    <Video size={48} strokeWidth={1} />
-                  </div>
+    <!-- Header -->
+    <header class="bg-slate-900 text-white py-12 px-6 shadow-2xl relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-blue-600/20 rounded-full -mr-48 -mt-48 blur-3xl"></div>
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
+            <div class="flex items-center gap-5">
+                <div class="bg-gradient-to-br from-blue-500 to-indigo-600 p-4 rounded-2xl shadow-xl border border-blue-400/20">
+                    <i data-lucide="graduation-cap" class="w-10 h-10 text-white"></i>
                 </div>
-                
-                <h3 className="font-bold text-xl text-slate-800 mb-3 leading-tight group-hover:text-blue-700 transition-colors">
-                  {link.title}
-                </h3>
-                
-                <div className="flex items-center gap-4 mb-5 text-[11px] text-slate-400 font-bold uppercase tracking-tighter">
-                  <span className="flex items-center gap-1.5 bg-slate-100 px-2 py-1 rounded-md">
-                    <Clock size={14} className="text-slate-500" /> {link.duration}
-                  </span>
-                  <span className="flex items-center gap-1.5 bg-slate-100 px-2 py-1 rounded-md">
-                    REF: {link.id}
-                  </span>
+                <div>
+                    <h1 class="text-3xl font-extrabold tracking-tight">Missão G30</h1>
+                    <p class="text-blue-400 font-semibold text-lg">Criação de Conteúdo Automotivo</p>
                 </div>
-
-                <p className="text-sm text-slate-500 leading-relaxed italic">
-                  "{link.description}"
-                </p>
-              </div>
-
-              <div className="px-7 pb-7">
-                <a 
-                  href={getBaseUrl(link.id)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center w-full gap-3 bg-slate-900 text-white py-4 rounded-2xl text-sm font-bold hover:bg-blue-600 active:scale-95 transition-all shadow-xl shadow-slate-200 hover:shadow-blue-200"
+            </div>
+            
+            <div class="relative group w-full md:w-auto">
+                <i data-lucide="search" class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-blue-400 transition-colors w-5 h-5"></i>
+                <input 
+                    type="text" 
+                    id="searchInput"
+                    placeholder="Encontrar aula específica..." 
+                    class="bg-slate-800/80 border border-slate-700 rounded-2xl py-3.5 pl-12 pr-6 text-sm w-full md:w-80 focus:ring-2 focus:ring-blue-500 focus:bg-slate-800 transition-all outline-none text-white backdrop-blur-md"
                 >
-                  Abrir Aula Agora
-                  <ExternalLink size={18} />
-                </a>
-              </div>
+            </div>
+        </div>
+    </header>
 
-              <div className="bg-slate-50/80 px-7 py-3 border-t border-slate-100 flex items-center justify-between rounded-b-3xl">
-                <div className="flex items-center gap-2">
-                  <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
-                  <span className="text-[10px] text-slate-400 font-bold uppercase tracking-widest">Disponível</span>
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto py-12 px-6">
+        <div class="mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+            <div class="flex-1">
+                <h2 class="text-2xl font-bold text-slate-800 border-l-4 border-blue-600 pl-4">Roteiro de Aprendizado</h2>
+                <p class="text-slate-500 text-base mt-2">Aulas organizadas por sequência de execução estratégica.</p>
+            </div>
+            <div class="flex gap-4">
+                <div class="bg-white px-4 py-2 rounded-xl shadow-sm border border-slate-200 flex items-center gap-3">
+                   <i data-lucide="list-checks" class="text-blue-600 w-5 h-5"></i>
+                   <span id="moduleCount" class="text-sm font-bold text-slate-700">9 Módulos</span>
                 </div>
-                <PlayCircle size={16} className="text-slate-300 group-hover:text-blue-500" />
-              </div>
             </div>
-          ))}
         </div>
 
-        {filteredLinks.length === 0 && (
-          <div className="text-center py-32 bg-white rounded-[40px] border-2 border-dashed border-slate-200">
-            <div className="bg-slate-100 w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-8">
-              <Search className="text-slate-300" size={48} />
+        <!-- Grid Container -->
+        <div id="gridContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Cards serão inseridos aqui via JS -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden text-center py-32 bg-white rounded-[40px] border-2 border-dashed border-slate-200">
+            <div class="bg-slate-100 w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-8">
+                <i data-lucide="search" class="text-slate-300 w-12 h-12"></i>
             </div>
-            <h3 className="text-2xl font-bold text-slate-800">Aula não encontrada</h3>
-            <p className="text-slate-400 mt-2">Verifique o termo pesquisado ou limpe os filtros.</p>
+            <h3 class="text-2xl font-bold text-slate-800">Aula não encontrada</h3>
+            <p class="text-slate-400 mt-2">Verifique o termo pesquisado ou limpe os filtros.</p>
             <button 
-              onClick={() => setSearchTerm('')}
-              className="mt-8 bg-slate-900 text-white px-8 py-3 rounded-2xl font-bold hover:bg-blue-600 transition-all"
+                onclick="clearSearch()"
+                class="mt-8 bg-slate-900 text-white px-8 py-3 rounded-2xl font-bold hover:bg-blue-600 transition-all"
             >
-              Mostrar todas as aulas
+                Mostrar todas as aulas
             </button>
-          </div>
-        )}
-      </main>
-
-      {/* Footer */}
-      <footer className="max-w-6xl mx-auto pt-16 px-6">
-        <div className="bg-gradient-to-r from-slate-900 to-slate-800 rounded-[32px] p-10 flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left shadow-2xl shadow-slate-200">
-          <div>
-            <h4 className="text-white font-black text-2xl italic tracking-tight">"A CRISE É COLECTIVA, O SUCESSO É INDIVIDUAL."</h4>
-            <p className="text-blue-400 font-medium text-sm mt-2 flex items-center gap-2 justify-center md:justify-start">
-              <div className="w-1.5 h-1.5 bg-blue-500 rounded-full"></div>
-              Acelerando lojas de veículos com o Método G30
-            </p>
-          </div>
-          <div className="flex flex-col items-center md:items-end gap-2">
-            <span className="text-slate-500 text-[10px] font-bold tracking-widest uppercase">Plataforma de Acesso Rápido</span>
-            <p className="text-slate-400 text-xs">© {new Date().getFullYear()} G30 Educação Automotiva</p>
-          </div>
         </div>
-      </footer>
-    </div>
-  );
-};
+    </main>
 
-export default App;
+    <!-- Footer -->
+    <footer class="max-w-6xl mx-auto pt-16 px-6">
+        <div class="bg-gradient-to-r from-slate-900 to-slate-800 rounded-[32px] p-10 flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left shadow-2xl shadow-slate-200">
+            <div>
+                <h4 class="text-white font-black text-2xl italic tracking-tight">"A CRISE É COLECTIVA, O SUCESSO É INDIVIDUAL."</h4>
+                <p class="text-blue-400 font-medium text-sm mt-2 flex items-center gap-2 justify-center md:justify-start">
+                    <span class="w-1.5 h-1.5 bg-blue-500 rounded-full"></span>
+                    Acelerando lojas de veículos com o Método G30
+                </p>
+            </div>
+            <div class="flex flex-col items-center md:items-end gap-2">
+                <span class="text-slate-500 text-[10px] font-bold tracking-widest uppercase">Plataforma de Acesso Rápido</span>
+                <p class="text-slate-400 text-xs">© <span id="year"></span> G30 Educação Automotiva</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Dados das aulas
+        const links = [
+            { id: "2596", title: "Pegue os olhos emprestados!! Guga Gadelha - Gestão de Receita", category: "Gestão G30", duration: "A alicerce do seu negócio", description: "Entenda a base fundamental para a gestão de receita na sua loja." },
+            { id: "2447", title: "Trilha Instagram: Sua Máquina de Vendas Online", category: "Estratégia", duration: "Aulas Base", description: "Como transformar o seu perfil do Instagram em um canal de vendas constante." },
+            { id: "2500", title: "01 - ORGANIZANDO O INSTAGRAM", category: "Passo a Passo", duration: "Execução", description: "Ajustes técnicos e visuais para um perfil profissional e atraente." },
+            { id: "2449", title: "02 - O FORMATO DOS CONTEÚDOS", category: "Passo a Passo", duration: "Execução", description: "Exploração dos diferentes formatos (Reels, Stories, Feed) para o nicho automotivo." },
+            { id: "2450", title: "03 - CONTEÚDO DE VENDAS", category: "Passo a Passo", duration: "Execução", description: "Como criar conteúdo direto de venda sem ser invasivo e gerando desejo." },
+            { id: "2451", title: "04 - CONTEÚDO DE ALTO VALOR", category: "Passo a Passo", duration: "Execução", description: "Educando o seu cliente e gerando autoridade através de dicas e informações." },
+            { id: "2452", title: "05 - CONTEÚDO DE PROVA SOCIAL", category: "Passo a Passo", duration: "Execução", description: "A importância de mostrar entregas e depoimentos para quebrar objeções." },
+            { id: "2651", title: "02 - Tipos de Vídeo com Thairone Dantas", category: "Expert", duration: "Especialista", description: "Dicas de quem domina a gravação e tipos de vídeo que funcionam." },
+            { id: "2474", title: "Edição de Vídeo com Thairone Dantas", category: "Expert", duration: "Finalização", description: "Módulo prático de edição para tornar seus vídeos mais dinâmicos." }
+        ];
+
+        const gridContainer = document.getElementById('gridContainer');
+        const emptyState = document.getElementById('emptyState');
+        const searchInput = document.getElementById('searchInput');
+        const moduleCount = document.getElementById('moduleCount');
+        const yearSpan = document.getElementById('year');
+
+        // Configurar ano atual no footer
+        yearSpan.textContent = new Date().getFullYear();
+
+        // Gerar URL base
+        const getBaseUrl = (classId) => `https://g30educacaoautomotiva.curseduca.pro/m/lessons/missao-g30-criacao-de-conteudo?classId=${classId}`;
+
+        // Função para renderizar os cards
+        function renderCards(filteredLinks) {
+            gridContainer.innerHTML = '';
+            
+            if (filteredLinks.length === 0) {
+                gridContainer.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                moduleCount.textContent = '0 Módulos';
+                return;
+            }
+
+            gridContainer.classList.remove('hidden');
+            emptyState.classList.add('hidden');
+            moduleCount.textContent = `${filteredLinks.length} Módulos`;
+
+            filteredLinks.forEach((link, index) => {
+                const categoryClasses = {
+                    'Gestão G30': 'bg-indigo-100 text-indigo-700',
+                    'Expert': 'bg-purple-100 text-purple-700',
+                    'Estratégia': 'bg-blue-100 text-blue-700',
+                    'Passo a Passo': 'bg-emerald-100 text-emerald-700'
+                };
+                const categoryClass = categoryClasses[link.category] || 'bg-slate-100 text-slate-700';
+
+                const card = `
+                    <div class="bg-white rounded-3xl border border-slate-200 shadow-sm hover:shadow-2xl transition-all duration-500 group flex flex-col h-full relative">
+                        <!-- Badge da Ordem -->
+                        <div class="absolute -top-3 -left-3 w-10 h-10 bg-slate-900 text-white rounded-xl flex items-center justify-center font-bold shadow-lg border-2 border-white z-20 group-hover:bg-blue-600 transition-colors">
+                            ${index + 1}
+                        </div>
+
+                        <div class="p-7 flex-grow">
+                            <div class="flex justify-between items-start mb-6">
+                                <span class="text-[10px] font-bold px-3 py-1 rounded-lg uppercase tracking-widest shadow-sm ${categoryClass}">
+                                    ${link.category}
+                                </span>
+                                <div class="text-slate-100 group-hover:text-blue-500/20 transition-all duration-500 group-hover:scale-110">
+                                    <i data-lucide="video" class="w-12 h-12"></i>
+                                </div>
+                            </div>
+                            
+                            <h3 class="font-bold text-xl text-slate-800 mb-3 leading-tight group-hover:text-blue-700 transition-colors">
+                                ${link.title}
+                            </h3>
+                            
+                            <div class="flex items-center gap-4 mb-5 text-[11px] text-slate-400 font-bold uppercase tracking-tighter">
+                                <span class="flex items-center gap-1.5 bg-slate-100 px-2 py-1 rounded-md">
+                                    <i data-lucide="clock" class="w-3.5 h-3.5 text-slate-500"></i> ${link.duration}
+                                </span>
+                                <span class="flex items-center gap-1.5 bg-slate-100 px-2 py-1 rounded-md">
+                                    REF: ${link.id}
+                                </span>
+                            </div>
+
+                            <p class="text-sm text-slate-500 leading-relaxed italic">
+                                "${link.description}"
+                            </p>
+                        </div>
+
+                        <div class="px-7 pb-7">
+                            <a 
+                                href="${getBaseUrl(link.id)}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="inline-flex items-center justify-center w-full gap-3 bg-slate-900 text-white py-4 rounded-2xl text-sm font-bold hover:bg-blue-600 active:scale-95 transition-all shadow-xl shadow-slate-200 hover:shadow-blue-200"
+                            >
+                                Abrir Aula Agora
+                                <i data-lucide="external-link" class="w-4.5 h-4.5"></i>
+                            </a>
+                        </div>
+
+                        <div class="bg-slate-50/80 px-7 py-3 border-t border-slate-100 flex items-center justify-between rounded-b-3xl">
+                            <div class="flex items-center gap-2">
+                                <div class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
+                                <span class="text-[10px] text-slate-400 font-bold uppercase tracking-widest">Disponível</span>
+                            </div>
+                            <i data-lucide="play-circle" class="w-4 h-4 text-slate-300 group-hover:text-blue-500"></i>
+                        </div>
+                    </div>
+                `;
+                gridContainer.innerHTML += card;
+            });
+            
+            // Reinicializar ícones Lucide
+            lucide.createIcons();
+        }
+
+        // Função de filtro
+        function filterLinks() {
+            const term = searchInput.value.toLowerCase();
+            const filtered = links.filter(link => 
+                link.id.includes(term) || 
+                link.title.toLowerCase().includes(term) || 
+                link.category.toLowerCase().includes(term)
+            );
+            renderCards(filtered);
+        }
+
+        function clearSearch() {
+            searchInput.value = '';
+            renderCards(links);
+        }
+
+        // Listeners
+        searchInput.addEventListener('input', filterLinks);
+
+        // Render inicial
+        renderCards(links);
+    </script>
+</body>
+</html>
